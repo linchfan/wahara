@@ -163,7 +163,6 @@ h2 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -.025em; }
 .ranks tbody tr:last-child td:last-child { font-weight: 750; }
 
 .record-section { background: var(--record-bg); }
-.text-link { font-weight: 650; }
 .filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(8rem, 13rem); gap: .75rem 1rem; }
 .filter-field { display: grid; gap: .35rem; }
 .filter-field label { font-weight: 650; }
