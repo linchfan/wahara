@@ -16,7 +16,7 @@ let wasFiltering = false;
 
 function normalize(value) {
   return value.normalize("NFKC").toLowerCase()
-    .replace(/\s+\((?=[表裏]譜面[)/])/g, "(")
+    .replace(/\s+\((?=(?:[表裏]|開幕普通)譜面[)/])/g, "(")
     .replace(/\bhs\s*×\s*/g, "hs×")
     .trim();
 }
