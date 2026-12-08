@@ -147,6 +147,34 @@ h2 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -.025em; }
 .profile-id dd { margin: 0; font-variant-numeric: tabular-nums; letter-spacing: .07em; }
 .achievements { margin-block: .85rem 0; padding-inline-start: 1.2rem; }
 
+.dan-progress { padding-block-start: 0; }
+
+.dan-progress h2 {
+  color: #FF8800;
+  margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.dan-results { margin: 0; padding: 0; list-style: none; }
+
+.dan-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  align-items: center;
+  gap: 1rem clamp(1rem, 4vw, 3rem);
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.dan-result + .dan-result { border-top: 0; }
+.dan-result h3 { font-size: clamp(1.15rem, 2.8vw, 1.65rem); }
+.dan-result h3 span { font-weight: 500; }
+.dan-score { margin-top: .3rem; color: #4400B3; font-size: 1.125rem; }
+.dan-meta { margin-top: .55rem; color: #000; }
+.dan-result a { display: block; }
+.dan-result img { display: block; width: 100%; height: auto; border-radius: .25rem; }
+
 .ranks-section { padding-top: 0; }
 
 .ranks {
@@ -239,5 +267,5 @@ h2 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -.025em; }
 @media (max-width: 32rem) {
   .header-inner, .footer-inner { flex-direction: column; align-items: flex-start; gap: .15rem; }
   nav { column-gap: .9rem; }
-  .filters { grid-template-columns: 1fr; }
+  .filters, .dan-result { grid-template-columns: 1fr; }
 }
