@@ -15,7 +15,10 @@ const categories = document.querySelectorAll(".record-category");
 let wasFiltering = false;
 
 function normalize(value) {
-  return value.normalize("NFKC").toLowerCase().trim();
+  return value.normalize("NFKC").toLowerCase()
+    .replace(/\s+\((?=[表裏]譜面[)/])/g, "(")
+    .replace(/\bhs\s*×\s*/g, "hs×")
+    .trim();
 }
 
 function updateRecords() {

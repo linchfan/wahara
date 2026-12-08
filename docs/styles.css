@@ -81,11 +81,22 @@ nav a:hover, .wordmark:hover { text-decoration: underline; }
 .eyebrow span[aria-hidden] { margin-inline: .2em; }
 
 h1, h2 { font-family: var(--display); line-height: 1.15; }
-h1 { margin-block: .65rem 1.35rem; font-size: clamp(3.2rem, 8.5vw, 7rem); letter-spacing: -.06em; }
+h1 { font-size: clamp(3.2rem, 8.5vw, 7rem); letter-spacing: -.06em; }
 h1 span { display: block; margin-top: .55em; font-size: .4em; letter-spacing: .04em; }
 
-.hero-copy, .hero-note { color: var(--hero-muted); }
-.hero-copy { font-size: clamp(1rem, 2vw, 1.18rem); margin-bottom: 1.6rem; }
+.hero-identity {
+  display: flex;
+  align-items: center;
+  gap: clamp(.75rem, 2.3vw, 1.5rem);
+  margin-block: .85rem 1.6rem;
+}
+
+.hero-portrait {
+  display: block;
+  width: clamp(4.75rem, 13vw, 10rem);
+  height: auto;
+  border-radius: .35rem;
+}
 
 .button {
   display: inline-block;
@@ -113,7 +124,7 @@ h1 span { display: block; margin-top: .55em; font-size: .4em; letter-spacing: .0
 }
 
 .hero-date { font-weight: 650; font-variant-numeric: tabular-nums; }
-.hero-note { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #f8eccc52; }
+.hero-note { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #f8eccc52; color: var(--hero-muted); }
 
 .section { padding-block: clamp(3rem, 6.5vw, 5.25rem); }
 .section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin-bottom: 1.5rem; }
@@ -129,6 +140,7 @@ h2 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -.025em; }
 
 .panel h3 { margin-bottom: .6rem; font-size: 1.3rem; }
 .panel p { color: var(--muted); max-width: 36ch; }
+.panel p + p { margin-top: .65rem; }
 .profile-id { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-top: 1rem; }
 .profile-id dt { font-weight: 700; }
 .profile-id dd { margin: 0; font-variant-numeric: tabular-nums; letter-spacing: .07em; }
@@ -210,6 +222,7 @@ h2 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -.025em; }
 .song-list li { border-top: 1px solid var(--line); padding: .43rem .25rem; }
 .song-list li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
 .song-list small { display: block; }
+.song-speed { color: #0066FF; white-space: nowrap; }
 
 .site-footer { background: var(--forest); color: var(--hero-ink); }
 .footer-inner { padding-block: 2.2rem; }
