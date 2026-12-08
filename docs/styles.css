@@ -140,7 +140,8 @@ h2 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -.025em; }
 
 .panel h3 { margin-bottom: .6rem; font-size: 1.3rem; }
 .panel p { color: var(--muted); max-width: 36ch; }
-.panel p + p { margin-top: .65rem; }
+.taiko-profile p { max-width: none; }
+.taiko-profile p + p { margin-top: 1lh; }
 .profile-id { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-top: 1rem; }
 .profile-id dt { font-weight: 700; }
 .profile-id dd { margin: 0; font-variant-numeric: tabular-nums; letter-spacing: .07em; }
