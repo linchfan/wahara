@@ -20,7 +20,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
-body { margin: 0; line-height: 1.65; }
+body { display: flex; flex-direction: column; min-height: 100vh; margin: 0; line-height: 1.65; }
+main { flex: 1 0 auto; }
 h1, h2, h3, p, dl { margin: 0; }
 a { color: inherit; text-underline-offset: .22em; }
 a:hover { text-decoration-thickness: .14em; }
@@ -49,7 +50,8 @@ section[id], footer[id] { scroll-margin-top: 1rem; }
 
 nav { display: flex; flex-wrap: wrap; gap: .25rem 1.3rem; }
 nav a, .wordmark { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
-nav a:hover, .wordmark:hover { text-decoration: underline; }
+nav a:hover, .wordmark:hover, nav a[aria-current] { text-decoration: underline; }
+nav a[aria-current] { color: var(--gold); font-weight: 700; }
 
 .skip-link {
   position: absolute;
@@ -88,7 +90,7 @@ h1 span { display: block; margin-top: .55em; font-size: .4em; letter-spacing: .0
   display: flex;
   align-items: center;
   gap: clamp(.75rem, 2.3vw, 1.5rem);
-  margin-block: .85rem 1.6rem;
+  margin-top: .85rem;
 }
 
 .hero-portrait {
@@ -97,19 +99,6 @@ h1 span { display: block; margin-top: .55em; font-size: .4em; letter-spacing: .0
   height: auto;
   border-radius: .35rem;
 }
-
-.button {
-  display: inline-block;
-  background: var(--gold);
-  color: #19291f;
-  padding: .72rem 1.1rem;
-  font-weight: 750;
-  text-decoration: none;
-  border-radius: .25rem;
-}
-
-.button:hover { background: #f4ce87; }
-.hero .button:focus-visible { outline-color: var(--hero-ink); }
 
 .hero-milestone {
   padding: clamp(1.5rem, 4vw, 2.65rem);
@@ -128,7 +117,8 @@ h1 span { display: block; margin-top: .55em; font-size: .4em; letter-spacing: .0
 
 .section { padding-block: clamp(3rem, 6.5vw, 5.25rem); }
 .section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin-bottom: 1.5rem; }
-h2 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -.025em; }
+h2, .section-heading h1 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -.025em; }
+.panel h2, .record-category h2 { font-family: inherit; line-height: inherit; letter-spacing: normal; }
 
 .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 
@@ -138,7 +128,7 @@ h2 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -.025em; }
   padding: clamp(1.2rem, 3vw, 2rem);
 }
 
-.panel h3 { margin-bottom: .6rem; font-size: 1.3rem; }
+.panel h2 { margin-bottom: .6rem; font-size: 1.3rem; }
 .panel p { color: var(--muted); max-width: 36ch; }
 .taiko-profile p { max-width: none; }
 .taiko-profile p + p { margin-top: 1lh; }
@@ -146,8 +136,6 @@ h2 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -.025em; }
 .profile-id dt { font-weight: 700; }
 .profile-id dd { margin: 0; font-variant-numeric: tabular-nums; letter-spacing: .07em; }
 .achievements { margin-block: .85rem 0; padding-inline-start: 1.2rem; }
-
-.dan-progress { padding-block-start: 0; }
 
 .dan-progress h2 {
   color: #FF8800;
@@ -174,8 +162,6 @@ h2 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -.025em; }
 .dan-meta { margin-top: .55rem; color: #000; }
 .dan-result a { display: block; }
 .dan-result img { display: block; width: 100%; height: auto; border-radius: .25rem; }
-
-.ranks-section { padding-top: 0; }
 
 .ranks {
   width: 100%;
@@ -209,8 +195,8 @@ h2 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -.025em; }
 
 .result-count:not(:empty) { margin-block: .65rem 1.4rem; min-height: 1.65em; color: var(--muted); }
 .record-category:not([hidden]) + .record-category { margin-top: 2.25rem; }
-.record-category h3 { margin-bottom: .6rem; font-size: 1.35rem; }
-.record-category h3 span { color: var(--muted); font-size: .9rem; font-weight: 500; margin-inline-start: .35rem; }
+.record-category h2 { margin-bottom: .6rem; font-size: 1.35rem; }
+.record-category h2 span { color: var(--muted); font-size: .9rem; font-weight: 500; margin-inline-start: .35rem; }
 .record-group { border: 1px solid var(--line); background: var(--panel); margin-bottom: .5rem; }
 
 .record-group summary {
