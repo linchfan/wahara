@@ -79,8 +79,7 @@ nav a[aria-current] { color: var(--gold); font-weight: 700; }
   padding-block: clamp(3.75rem, 9vw, 7rem);
 }
 
-.eyebrow { color: var(--gold); font-size: .9rem; font-weight: 650; letter-spacing: .12em; }
-.eyebrow span[aria-hidden] { margin-inline: .2em; }
+.eyebrow { color: var(--gold); font-size: clamp(1.25rem, 2.2vw, 1.5rem); font-weight: 700; letter-spacing: .08em; }
 
 h1, h2 { font-family: var(--display); line-height: 1.15; }
 h1 { font-size: clamp(3.2rem, 8.5vw, 7rem); letter-spacing: -.06em; }
@@ -90,7 +89,6 @@ h1 span { display: block; margin-top: .55em; font-size: .4em; letter-spacing: .0
   display: flex;
   align-items: center;
   gap: clamp(.75rem, 2.3vw, 1.5rem);
-  margin-top: .85rem;
 }
 
 .hero-portrait {
