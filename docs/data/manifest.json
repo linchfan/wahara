@@ -1,0 +1,35 @@
+{
+  "categories": [
+    {
+      "id": "fc",
+      "title": "★10 全接",
+      "subtitle": "フルコンボ",
+      "subtitleLang": "ja",
+      "groups": [
+        { "year": "2026", "file": "fc/2026.csv", "open": true },
+        { "year": "2025", "file": "fc/2025.csv" },
+        { "year": "2024", "file": "fc/2024.csv" },
+        { "year": "2023", "file": "fc/2023.csv" },
+        { "year": "2022", "file": "fc/2022.csv" },
+        { "year": "2020", "file": "fc/2020.csv" },
+        { "year": "2019", "file": "fc/2019.csv" }
+      ]
+    },
+    {
+      "id": "ap",
+      "title": "全良",
+      "groups": [
+        { "year": "2026", "file": "ap/2026.csv", "open": true },
+        { "year": "2024", "file": "ap/2024.csv" },
+        {
+          "year": "2026",
+          "label": "挑戦！闇のドンチャレ異變曲",
+          "labelLang": "ja",
+          "eventDates": "2026/04/16–2026/08/31",
+          "numbered": false,
+          "file": "ap/2026-donchare.csv"
+        }
+      ]
+    }
+  ]
+}
