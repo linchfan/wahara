@@ -185,10 +185,171 @@ h2, .section-heading h1 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -
 .dan-result + .dan-result { border-top: 0; }
 .dan-result h3 { font-size: clamp(1.15rem, 2.8vw, 1.65rem); }
 .dan-result h3 span { font-weight: 500; }
-.dan-score { margin-top: .3rem; color: #4400B3; font-size: 1.125rem; }
+.dan-cond { margin-top: .35rem; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+.dan-cond-label { color: #FF8800; }
+.dan-cond-red { color: #b83227; font-weight: 700; }
+.dan-cond-gold { color: #d69c0e; font-weight: 700; }
+.dan-score { margin-top: .2rem; color: #4400B3; font-size: 1.125rem; }
 .dan-meta { margin-top: .55rem; color: #000; }
-.dan-result a { display: block; }
-.dan-result img { display: block; width: 100%; height: auto; border-radius: .25rem; }
+.dan-video a { color: #0ea5e9; }
+.dan-video a:hover { color: #0284c7; }
+.dan-result > a {
+  display: block;
+  overflow: hidden;
+  border-radius: .25rem;
+  cursor: zoom-in;
+}
+
+.dan-result img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .25rem;
+  transition: transform .2s ease;
+}
+
+.dan-result > a:hover img { transform: scale(1.018); }
+
+.lightbox {
+  width: min(94vw, 74rem);
+  max-width: none;
+  max-height: 94vh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #f8eccc45;
+  border-radius: .65rem;
+  background: #10241e;
+  color: var(--hero-ink);
+  box-shadow: 0 24px 64px #00000080;
+  overflow: hidden;
+}
+
+.lightbox::backdrop {
+  background: #07130fd9;
+  backdrop-filter: blur(4px);
+}
+
+.lightbox-frame {
+  display: flex;
+  flex-direction: column;
+  max-height: 94vh;
+}
+
+.lightbox-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem 1rem;
+  padding: .8rem 1.1rem;
+  border-bottom: 1px solid #ffffff20;
+  background: var(--forest);
+}
+
+.lightbox-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .85rem;
+}
+
+.lightbox-title { font-size: 1.05rem; color: var(--hero-ink); }
+.lightbox-score { font-size: .95rem; font-weight: 650; color: var(--gold); }
+
+.lightbox-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.lightbox-counter {
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--hero-muted);
+}
+
+.lightbox-raw {
+  padding: .3rem .7rem;
+  border: 1px solid #f8eccc52;
+  border-radius: .35rem;
+  background: #ffffff0a;
+  font-size: .875rem;
+  text-decoration: none;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+
+.lightbox-raw:hover {
+  background: #ffffff1a;
+  border-color: var(--gold);
+  text-decoration: none;
+}
+
+.lightbox-close,
+.lightbox-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #f8eccc40;
+  border-radius: .35rem;
+  background: #ffffff0d;
+  color: var(--hero-ink);
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+
+.lightbox-close {
+  width: 2.2rem;
+  height: 2.2rem;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+  background: #ffffff20;
+  border-color: var(--gold);
+}
+
+.lightbox-stage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .75rem;
+  padding: 1rem;
+  min-height: 0;
+}
+
+.lightbox-nav {
+  width: 2.5rem;
+  height: 3.5rem;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.lightbox-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .65rem;
+  min-width: 0;
+}
+
+.lightbox-img {
+  display: block;
+  max-width: 100%;
+  max-height: 74vh;
+  width: auto;
+  height: auto;
+  border-radius: .3rem;
+  background: #000;
+}
+
+.lightbox-meta {
+  font-size: .9rem;
+  color: var(--hero-muted);
+  text-align: center;
+}
 
 .ranks {
   width: 100%;
@@ -396,4 +557,7 @@ h2, .section-heading h1 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -
   .footer-inner { gap: .9rem; }
   nav { column-gap: .9rem; }
   .filters, .dan-result { grid-template-columns: 1fr; }
+  .lightbox-stage { grid-template-columns: 1fr 1fr; gap: .6rem; padding: .75rem; }
+  .lightbox-figure { grid-column: 1 / -1; order: -1; }
+  .lightbox-nav { width: 100%; height: 2.4rem; }
 }
