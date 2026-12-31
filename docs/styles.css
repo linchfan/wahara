@@ -172,7 +172,77 @@ h2, .section-heading h1 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -
 .ranks thead { background: var(--record-bg); }
 .ranks tbody td:nth-child(2) { color: var(--muted); }
 .ranks tbody tr:last-child { background: var(--panel); }
-.ranks tbody tr:last-child td:last-child { font-weight: 750; }
+
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 6.4em;
+  padding: .28rem .85rem;
+  border-radius: .45rem;
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: .05em;
+  white-space: nowrap;
+}
+
+.rank-red {
+  color: #fff9f2;
+  background: linear-gradient(180deg, #cf4638, #ad2f24);
+  border: 2px solid #8a2219;
+  box-shadow: inset 0 1px 0 #ffffff38;
+}
+
+.rank-gold {
+  color: #2c1d05;
+  background: linear-gradient(180deg, #f2cc64, #d49a24);
+  border: 2px solid #a37110;
+  box-shadow: inset 0 1px 0 #ffffff66;
+}
+
+.rank-red-silver {
+  color: #fff9f2;
+  border: 5px solid transparent;
+  background:
+    linear-gradient(180deg, #cf4638, #ad2f24) padding-box,
+    linear-gradient(135deg, #f1f5f9 0%, #98a4b2 38%, #e2e8f0 62%, #6d7987 100%) border-box;
+  box-shadow:
+    inset 0 0 0 1.5px #5e1913,
+    0 0 0 1.5px #5d6976,
+    0 2px 4px #0000001a;
+}
+
+.rank-gold-silver {
+  color: #2c1d05;
+  border: 5px solid transparent;
+  background:
+    linear-gradient(180deg, #f3ce68, #d69c26) padding-box,
+    linear-gradient(135deg, #f1f5f9 0%, #98a4b2 38%, #e2e8f0 62%, #6d7987 100%) border-box;
+  box-shadow:
+    inset 0 0 0 1.5px #7d560c,
+    0 0 0 1.5px #5d6976,
+    0 2px 4px #0000001a;
+}
+
+.rank-gold-gold {
+  color: #2c1d05;
+  border: 5px solid transparent;
+  background:
+    linear-gradient(180deg, #fae28e, #dfa320) padding-box,
+    linear-gradient(135deg, #fff6c2 0%, #d49415 38%, #fce17d 64%, #9c6506 100%) border-box;
+  box-shadow:
+    inset 0 0 0 1.5px #7a4e05,
+    0 0 0 1.5px #8f5c06,
+    0 2px 8px #d49c2655;
+}
+
+.ranks-legend {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
 
 .record-section { background: var(--record-bg); }
 .filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(8rem, 13rem); gap: .75rem 1rem; }
