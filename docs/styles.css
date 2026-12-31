@@ -130,9 +130,38 @@ h2, .section-heading h1 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -
 .panel p { color: var(--muted); max-width: 36ch; }
 .taiko-profile p { max-width: none; }
 .taiko-profile p + p { margin-top: 1lh; }
-.profile-id { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-top: 1rem; }
+.profile-id { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .85rem; margin-top: 1rem; }
 .profile-id dt { font-weight: 700; }
-.profile-id dd { margin: 0; font-variant-numeric: tabular-nums; letter-spacing: .07em; }
+.profile-id dd { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin: 0; font-variant-numeric: tabular-nums; letter-spacing: .07em; }
+
+.copy-btn {
+  padding: .2rem .65rem;
+  border: 1px solid #829387;
+  border-radius: .3rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.copy-btn:hover { background: var(--record-bg); border-color: var(--forest); }
+.copy-btn[data-copied] { background: var(--forest); border-color: var(--forest); color: var(--hero-ink); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 .achievements { margin-block: .85rem 0; padding-inline-start: 1.2rem; }
 
 .dan-progress h2 {

@@ -8,7 +8,7 @@
   <title>關於我｜范大頭／わはら〜〜</title>
   <link rel="icon" type="image/png" href="./imgsrc.png">
   <link rel="apple-touch-icon" href="./imgsrc.png">
-  <link rel="stylesheet" href="./styles.css?v=bf2c044">
+  <link rel="stylesheet" href="./styles.css?v=154d1d7">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">跳至主要內容</a>
@@ -38,7 +38,11 @@
             在 2019 年綠版夏季商店末期回坑。</p>
           <dl class="profile-id">
             <dt>太鼓番</dt>
-            <dd>756987774538</dd>
+            <dd>
+              <span id="taiko-id">756987774538</span>
+              <button class="copy-btn" type="button" data-copy-target="taiko-id" aria-label="複製太鼓番 756987774538">複製</button>
+              <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
+            </dd>
           </dl>
         </article>
         <article class="panel">
@@ -73,5 +77,51 @@
       </nav>
     </div>
   </footer>
+  <script>
+    (() => {
+      const btn = document.querySelector("[data-copy-target]");
+      const status = document.querySelector("#copy-status");
+      if (!btn) return;
+
+      let timer;
+      async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return;
+        }
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.append(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+      }
+
+      btn.addEventListener("click", async () => {
+        const target = document.getElementById(btn.dataset.copyTarget);
+        if (!target) return;
+        const text = target.textContent.trim();
+        try {
+          await copyText(text);
+          btn.textContent = "已複製！";
+          btn.dataset.copied = "";
+          if (status) status.textContent = `已複製太鼓番 ${text}`;
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            btn.textContent = "複製";
+            delete btn.dataset.copied;
+            if (status) status.textContent = "";
+          }, 2000);
+        } catch {
+          btn.textContent = "複製失敗";
+          clearTimeout(timer);
+          timer = setTimeout(() => { btn.textContent = "複製"; }, 2000);
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
