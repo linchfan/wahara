@@ -268,9 +268,28 @@ h2, .section-heading h1 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -
 }
 
 .ranks-legend {
-  margin-top: 1rem;
+  margin-top: 1.25rem;
   color: var(--muted);
-  font-size: .875rem;
+  font-size: 1.05rem;
+}
+
+.legend-red,
+.legend-gold,
+.legend-silver,
+.legend-rainbow { font-weight: 700; }
+
+.legend-red { color: #b83227; }
+.legend-gold { color: #d69c0e; }
+.legend-silver { color: #5d6b79; }
+.legend-rainbow { color: #7e38cc; }
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .legend-rainbow {
+    background: linear-gradient(90deg, #cf3327 0%, #d4740a 24%, #228a3c 50%, #1d6fd6 76%, #8338cc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 }
 
 .record-section { background: var(--record-bg); }
