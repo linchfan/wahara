@@ -6,7 +6,8 @@
       "subtitle": "フルコンボ",
       "subtitleLang": "ja",
       "groups": [
-        { "year": "2026", "file": "fc/2026.csv", "open": true },
+        { "year": "2027", "file": "fc/2027.csv", "open": true },
+        { "year": "2026", "file": "fc/2026.csv" },
         { "year": "2025", "file": "fc/2025.csv" },
         { "year": "2024", "file": "fc/2024.csv" },
         { "year": "2023", "file": "fc/2023.csv" },
