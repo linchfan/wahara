@@ -54,6 +54,8 @@ function parseCsv(text) {
     speed: headers.indexOf("speed"),
     date: headers.indexOf("date"),
     note: headers.indexOf("note"),
+    video: headers.indexOf("video"),
+    retake: headers.indexOf("retake"),
   };
 
   if (idx.title === -1) {
@@ -67,11 +69,15 @@ function parseCsv(text) {
     if (!title) {
       continue;
     }
+    const rawVideo = idx.video === -1 ? "" : (cells[idx.video] ?? "").trim();
+    const rawRetake = idx.retake === -1 ? "" : (cells[idx.retake] ?? "").trim().toLowerCase();
     records.push({
       title,
       speed: idx.speed === -1 ? "" : (cells[idx.speed] ?? "").trim(),
       date: idx.date === -1 ? "" : (cells[idx.date] ?? "").trim(),
       note: idx.note === -1 ? "" : (cells[idx.note] ?? "").trim(),
+      video: /^https?:\/\//i.test(rawVideo) ? rawVideo : "",
+      retake: ["1", "true", "yes", "y", "補拍"].includes(rawRetake),
     });
   }
 
@@ -134,6 +140,38 @@ function renderSongItem(song, number) {
   }
 
   li.append(titleSpan);
+
+  if (song.video) {
+    const videoWrap = document.createElement("span");
+    videoWrap.className = "song-video";
+
+    const link = document.createElement("a");
+    link.className = "video-btn";
+    link.href = song.video;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.setAttribute("aria-label", `觀看 ${song.title} 影片${song.retake ? "（補拍）" : ""}`);
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox", "0 0 12 12");
+    svg.setAttribute("aria-hidden", "true");
+    const poly = document.createElementNS(svgNS, "polygon");
+    poly.setAttribute("points", "2,1 11,6 2,11");
+    svg.append(poly);
+
+    link.append(svg, "影片");
+    videoWrap.append(link);
+
+    if (song.retake) {
+      const retakeSpan = document.createElement("span");
+      retakeSpan.className = "video-retake";
+      retakeSpan.textContent = "(補拍)";
+      videoWrap.append(retakeSpan);
+    }
+
+    li.append(videoWrap);
+  }
 
   if (song.date || song.note) {
     const small = document.createElement("small");

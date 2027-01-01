@@ -515,6 +515,57 @@ h2, .section-heading h1 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -
 .song-list small { display: block; }
 .song-speed { color: #0066FF; white-space: nowrap; }
 
+.song-video {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  margin-inline-start: .55rem;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+.video-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .1rem .55rem;
+  border: 1px solid #d9b6b3;
+  border-radius: 999px;
+  background: #fff5f4;
+  color: #b82520;
+  font-size: .82rem;
+  font-weight: 650;
+  line-height: 1.45;
+  text-decoration: none;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.video-btn:hover {
+  background: #cf2d27;
+  border-color: #cf2d27;
+  color: #fff;
+  text-decoration: none;
+}
+
+.video-btn svg {
+  width: .72em;
+  height: .72em;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.video-retake {
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: 500;
+}
+
+.records-note {
+  margin-top: 1.75rem;
+  color: var(--muted);
+  font-size: .95rem;
+}
+
 .site-footer { background: var(--forest); color: var(--hero-ink); }
 .footer-inner { padding-block: 2.2rem; }
 .footer-inner h2 { font-size: 1.35rem; margin-bottom: .35rem; }
